@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIIF 3 - Combinaciones de Negocios</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+
+        .nav a:hover {
+            background: #764ba2;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            color: #666;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        .example {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .example h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-left: 4px solid #764ba2;
+        }
+
+        .diagram {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>NIIF 3 - Combinaciones de Negocios</h1>
+            <p class="subtitle">Norma Internacional de Información Financiera 3</p>
+            <div class="nav">
+                <a href="../index.html">← Volver al índice</a>
+                <a href="resumen.md">Ver resumen completo</a>
+                <a href="#objetivo">Objetivo</a>
+                <a href="#metodo">Método de Adquisición</a>
+                <a href="#plusvalia">Plusvalía</a>
+                <a href="#ejemplo">Ejemplo</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card" id="objetivo">
+                <h2>Objetivo</h2>
+                <p>El objetivo de esta NIIF es mejorar la relevancia, fiabilidad y comparabilidad de la información sobre combinaciones de negocios y sus efectos que una entidad que informa proporciona a través de su estado financiero.</p>
+                <p>Para lograrlo, esta NIIF establece principios y requerimientos sobre la forma en que la entidad adquirente:</p>
+                <ul>
+                    <li>Reconocerá y medirá en sus estados financieros los activos identificables adquiridos, los pasivos asumidos y cualquier participación no controladora en la entidad adquirida</li>
+                    <li>Reconocerá y medirá la plusvalía adquirida en la combinación de negocios o una ganancia procedente de una compra en condiciones muy ventajosas</li>
+                    <li>Determinará qué información revelará para permitir que los usuarios evalúen la naturaleza y los efectos financieros de la combinación de negocios</li>
+                </ul>
+            </div>
+
+            <div class="card" id="metodo">
+                <h2>Método de la Adquisición</h2>
+                <p>Toda combinación de negocios se contabiliza mediante el <strong>método de la adquisición</strong>, que requiere:</p>
+                <ul>
+                    <li><strong>Identificación de la adquirente</strong> - La entidad que obtiene el control</li>
+                    <li><strong>Determinación de la fecha de adquisición</strong> - Fecha en que se obtiene el control</li>
+                    <li><strong>Reconocimiento y medición</strong> de activos, pasivos y participación no controladora</li>
+                    <li><strong>Reconocimiento y medición</strong> de la plusvalía o ganancia por compra ventajosa</li>
+                </ul>
+            </div>
+
+            <div class="card" id="plusvalia">
+                <h2>Cálculo de la Plusvalía</h2>
+                <p>La plusvalía se reconoce como el exceso de:</p>
+                <div class="formula">
+                    <strong>Plusvalía = (A) - (B)</strong><br><br>
+                    <strong>(A) Suma de:</strong><br>
+                    • Contraprestación transferida (valor razonable)<br>
+                    • Participación no controladora en la adquirida<br>
+                    • Valor razonable de participaciones anteriores<br><br>
+                    <strong>(B) Neto de:</strong><br>
+                    • Activos identificables adquiridos<br>
+                    • Pasivos asumidos
+                </div>
+                <p>Si (B) > (A), se reconoce una <strong>ganancia por compra en términos muy ventajosos</strong>.</p>
+            </div>
+
+            <div class="card">
+                <h2>Principios de Reconocimiento</h2>
+                <p>Para reconocer activos y pasivos en una combinación de negocios:</p>
+                <ul>
+                    <li>Deben cumplir las definiciones del Marco Conceptual</li>
+                    <li>Deben ser parte de lo que se intercambió en la transacción</li>
+                    <li>No deben ser el resultado de transacciones separadas</li>
+                </ul>
+                <h3 style="margin-top: 20px; color: #667eea;">Excepciones</h3>
+                <ul>
+                    <li><strong>Pasivos contingentes</strong>: Se reconocen si son obligaciones presentes y su valor razonable puede medirse</li>
+                    <li><strong>Impuesto a las ganancias</strong>: Según NIC 12</li>
+                    <li><strong>Beneficios a empleados</strong>: Según NIC 19</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Principios de Medición</h2>
+                <p>Los activos identificables adquiridos y los pasivos asumidos se miden a su <strong>valor razonable</strong> en la fecha de adquisición.</p>
+                <h3 style="margin-top: 20px; color: #667eea;">Excepciones</h3>
+                <ul>
+                    <li><strong>Derechos readquiridos</strong>: Basados en término contractual restante</li>
+                    <li><strong>Pagos basados en acciones</strong>: Según NIIF 2</li>
+                    <li><strong>Activos mantenidos para la venta</strong>: Valor razonable menos costos de venta</li>
+                </ul>
+            </div>
+
+            <div class="card full-width" id="ejemplo">
+                <h2>Ejemplo Práctico</h2>
+                <p>Una empresa A compra el 80% de la empresa B:</p>
+                <div class="example">
+                    <h3>Datos del Ejemplo:</h3>
+                    <ul>
+                        <li>Contraprestación transferida: $1,500,000 en efectivo + $100,000 en pagos contingentes = $1,600,000</li>
+                        <li>Participación no controladora (20%): $380,000</li>
+                        <li>Activos netos identificables de B: $1,269,200</li>
+                    </ul>
+                    <div class="formula">
+                        <strong>Cálculo de Plusvalía:</strong><br>
+                        Contraprestación transferida: $1,600,000<br>
+                        Participación no controladora: $380,000<br>
+                        <strong>Suma (A): $1,980,000</strong><br><br>
+                        Activos netos identificables: $1,269,200<br>
+                        <strong>Resta (B): $1,269,200</strong><br><br>
+                        <strong>Plusvalía = $1,980,000 - $1,269,200 = $710,800</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h2>Diagrama del Proceso</h2>
+                <div class="diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                    COMBINACIÓN DE NEGOCIOS                  │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│              MÉTODO DE LA ADQUISICIÓN                        │
+└─────────────────────────────────────────────────────────────┘
+                            │
+        ┌───────────────────┼───────────────────┐
+        ▼                   ▼                   ▼
+┌───────────────┐   ┌───────────────┐   ┌───────────────┐
+│  Identificar  │   │   Determinar  │   │  Reconocer y  │
+│  Adquirente   │   │   Fecha de    │   │   Medir       │
+│               │   │  Adquisición  │   │  Activos/Pasivos│
+└───────────────┘   └───────────────┘   └───────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│              RECONOCER PLUSVALÍA                             │
+└─────────────────────────────────────────────────────────────┘
+                            │
+        ┌───────────────────┼───────────────────┐
+        ▼                   ▼                   ▼
+┌───────────────┐   ┌───────────────┐   ┌───────────────┐
+│ Contraprestación│   │ Participación │   │   Activos Netos│
+│  Transferida   │   │ No Controladora│  │ Identificables │
+└───────────────┘   └───────────────┘   └───────────────┘
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Información a Revelar</h2>
+                <p>La adquirente debe revelar información que permita a los usuarios:</p>
+                <ul>
+                    <li>Evaluar la naturaleza y efectos financieros de la combinación</li>
+                    <li>Entender los efectos de los ajustes reconocidos posteriormente</li>
+                    <li>Evaluar el desempeño de la adquirida</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Combinaciones por Etapas</h2>
+                <p>Cuando una entidad obtiene el control en etapas:</p>
+                <ul>
+                    <li>La participación previa se remide a valor razonable</li>
+                    <li>La diferencia va a resultados</li>
+                    <li>La plusvalía se calcula sobre el total</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tags">
+            <span class="tag">Adquisiciones</span>
+            <span class="tag">Plusvalía</span>
+            <span class="tag">Método de Adquisición</span>
+            <span class="tag">Valor Razonable</span>
+            <span class="tag">Combinaciones por Etapas</span>
+        </div>
+    </div>
+</body>
+</html>

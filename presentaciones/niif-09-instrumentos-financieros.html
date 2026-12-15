@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIIF 9 - Instrumentos Financieros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+
+        .nav a:hover {
+            background: #764ba2;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            color: #666;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        .classification {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .classification h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .example {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .example h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>NIIF 9 - Instrumentos Financieros</h1>
+            <p class="subtitle">Norma Internacional de Información Financiera 9</p>
+            <div class="nav">
+                <a href="../index.html">← Volver al índice</a>
+                <a href="resumen.md">Ver resumen completo</a>
+                <a href="#clasificacion">Clasificación</a>
+                <a href="#deterioro">Deterioro</a>
+                <a href="#coberturas">Coberturas</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card" id="clasificacion">
+                <h2>Clasificación de Activos Financieros</h2>
+                <p>Los activos financieros se clasifican según el modelo de negocio y las características contractuales:</p>
+                <div class="classification">
+                    <h3>1. Costo Amortizado</h3>
+                    <p>Se miden al costo amortizado si el modelo de negocio es mantener los activos para cobrar flujos de efectivo contractuales y los flujos de efectivo son únicamente pagos de principal e intereses.</p>
+                </div>
+                <div class="classification">
+                    <h3>2. Valor Razonable con Cambios en Otro Resultado Integral (VRC OUI)</h3>
+                    <p>Se miden a valor razonable si el modelo de negocio es mantener y vender los activos y los flujos de efectivo son únicamente pagos de principal e intereses.</p>
+                </div>
+                <div class="classification">
+                    <h3>3. Valor Razonable con Cambios en Resultados (VRC Resultados)</h3>
+                    <p>Todos los demás activos financieros se miden a valor razonable con cambios en resultados.</p>
+                </div>
+            </div>
+
+            <div class="card" id="deterioro">
+                <h2>Deterioro del Valor</h2>
+                <p>La NIIF 9 introduce el modelo de <strong>pérdidas esperadas</strong> para el deterioro:</p>
+                <ul>
+                    <li><strong>Pérdida esperada en 12 meses</strong> - Para activos sin deterioro significativo</li>
+                    <li><strong>Pérdida esperada durante la vida útil</strong> - Para activos con deterioro significativo</li>
+                </ul>
+                <h3 style="margin-top: 20px; color: #667eea;">Indicadores de Deterioro</h3>
+                <ul>
+                    <li>Incremento significativo del riesgo de crédito</li>
+                    <li>Incumplimiento de pagos</li>
+                    <li>Deterioro de la situación financiera del deudor</li>
+                </ul>
+            </div>
+
+            <div class="card" id="coberturas">
+                <h2>Contabilidad de Coberturas</h2>
+                <p>La NIIF 9 permite la contabilidad de coberturas para:</p>
+                <ul>
+                    <li><strong>Cobertura de valor razonable</strong> - Cobertura del riesgo de cambios en el valor razonable</li>
+                    <li><strong>Cobertura de flujos de efectivo</strong> - Cobertura del riesgo de variaciones en los flujos de efectivo</li>
+                    <li><strong>Cobertura de una inversión neta</strong> - Cobertura del riesgo de una inversión neta en un negocio extranjero</li>
+                </ul>
+                <h3 style="margin-top: 20px; color: #667eea;">Requisitos</h3>
+                <ul>
+                    <li>Relación de cobertura formalmente documentada</li>
+                    <li>La cobertura debe ser altamente efectiva</li>
+                    <li>El riesgo cubierto debe ser identificable</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Pasivos Financieros</h2>
+                <p>Los pasivos financieros se clasifican como:</p>
+                <ul>
+                    <li><strong>Costo amortizado</strong> - La mayoría de los pasivos financieros</li>
+                    <li><strong>Valor razonable con cambios en resultados</strong> - Derivados y otros pasivos especificados</li>
+                </ul>
+                <h3 style="margin-top: 20px; color: #667eea;">Opción de Valor Razonable</h3>
+                <p>La opción de designar un pasivo financiero a valor razonable requiere reducción significativa en la volatilidad contable o eliminación de un "mismatch" contable.</p>
+            </div>
+
+            <div class="card">
+                <h2>Derivados</h2>
+                <p>Los derivados se miden a valor razonable con cambios en resultados, excepto:</p>
+                <ul>
+                    <li>Derivados utilizados en contabilidad de coberturas</li>
+                    <li>Derivados que cumplen condiciones específicas</li>
+                </ul>
+            </div>
+
+            <div class="card full-width">
+                <h2>Ejemplo Práctico</h2>
+                <div class="example">
+                    <h3>Clasificación de Activo Financiero:</h3>
+                    <p>Una empresa compra un bono con:</p>
+                    <ul>
+                        <li>Modelo de negocio: Mantener hasta el vencimiento</li>
+                        <li>Flujos de efectivo: Solo pagos de principal e intereses</li>
+                        <li><strong>Clasificación</strong>: Costo amortizado</li>
+                    </ul>
+                    <div class="formula">
+                        <strong>Contabilización:</strong><br>
+                        Inicial: $100,000<br>
+                        Interés anual: 5% = $5,000<br>
+                        Año 1: Gasto por intereses $5,000, activo $100,000<br>
+                        Año 2: Gasto por intereses $5,000, activo $100,000<br>
+                        Año 3: Gasto por intereses $5,000, activo $100,000
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tags">
+            <span class="tag">Instrumentos Financieros</span>
+            <span class="tag">Clasificación</span>
+            <span class="tag">Deterioro</span>
+            <span class="tag">Coberturas</span>
+            <span class="tag">Derivados</span>
+        </div>
+    </div>
+</body>
+</html>

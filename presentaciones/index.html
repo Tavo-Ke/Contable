@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normas Internacionales de Información Financiera (NIIF)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .card h3 {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .card .link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .card .link:hover {
+            color: #764ba2;
+        }
+
+        .card .link::after {
+            content: ' →';
+            transition: transform 0.3s ease;
+        }
+
+        .card .link:hover::after {
+            transform: translateX(3px);
+        }
+
+        .section-title {
+            color: white;
+            font-size: 1.8em;
+            margin: 40px 0 20px;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .category h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .category .count {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .categories {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Normas Internacionales de Información Financiera</h1>
+            <p class="subtitle">NIIF - Guía Completa de Contabilidad Internacional</p>
+        </header>
+
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">16</div>
+                    <div class="stat-label">Normas NIIF</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Documentadas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2024</div>
+                    <div class="stat-label">Versión Actual</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">ES</div>
+                    <div class="stat-label">Idioma Español</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="categories">
+            <div class="category">
+                <h4>Presentación</h4>
+                <div class="count">3</div>
+                <p>NIIF 1, 2, 3</p>
+            </div>
+            <div class="category">
+                <h4>Instrumentos Financieros</h4>
+                <div class="count">4</div>
+                <p>NIIF 7, 9, 13, 14</p>
+            </div>
+            <div class="category">
+                <h4>Ingresos y Gastos</h4>
+                <div class="count">3</div>
+                <p>NIIF 15, 16, 17</p>
+            </div>
+            <div class="category">
+                <h4>Consolidación</h4>
+                <div class="count">3</div>
+                <p>NIIF 10, 11, 12</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Todas las NIIF</h2>
+
+        <div class="grid">
+            <div class="card" onclick="window.location.href='niif-01-adopcion-primera-vez/resumen.md'">
+                <h3><span class="card-number">1</span> Adopción por Primera Vez</h3>
+                <p>Esta NIIF asegura que los primeros estados financieros conforme a las NIIF contengan información de alta calidad, transparente y comparable.</p>
+                <div class="tags">
+                    <span class="tag">Transición</span>
+                    <span class="tag">Adopción</span>
+                </div>
+                <a href="niif-01-adopcion-primera-vez/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-02-pagos-acciones/resumen.md'">
+                <h3><span class="card-number">2</span> Pagos Basados en Acciones</h3>
+                <p>Especifica la información financiera para transacciones con pagos basados en acciones, incluyendo opciones sobre acciones y otros instrumentos.</p>
+                <div class="tags">
+                    <span class="tag">Patrimonio</span>
+                    <span class="tag">Compensación</span>
+                </div>
+                <a href="niif-02-pagos-acciones/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-03-combinaciones-negocios/resumen.md'">
+                <h3><span class="card-number">3</span> Combinaciones de Negocios</h3>
+                <p>Establece principios para la contabilización de combinaciones de negocios mediante el método de la adquisición.</p>
+                <div class="tags">
+                    <span class="tag">Adquisiciones</span>
+                    <span class="tag">Plusvalía</span>
+                </div>
+                <a href="niif-03-combinaciones-negocios/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-05-activos-no-corrientes-venta/resumen.md'">
+                <h3><span class="card-number">5</span> Activos no Corrientes Mantenidos para la Venta</h3>
+                <p>Especifica el tratamiento contable de activos mantenidos para la venta y operaciones discontinuadas.</p>
+                <div class="tags">
+                    <span class="tag">Activos</span>
+                    <span class="tag">Disposición</span>
+                </div>
+                <a href="niif-05-activos-no-corrientes-venta/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-06-exploracion-recursos-minerales/resumen.md'">
+                <h3><span class="card-number">6</span> Exploración y Evaluación de Recursos Minerales</h3>
+                <p>Especifica la información financiera relativa a la exploración y evaluación de recursos minerales.</p>
+                <div class="tags">
+                    <span class="tag">Minería</span>
+                    <span class="tag">Activos</span>
+                </div>
+                <a href="niif-06-exploracion-recursos-minerales/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-07-instrumentos-financieros-revelar/resumen.md'">
+                <h3><span class="card-number">7</span> Instrumentos Financieros: Información a Revelar</h3>
+                <p>Requiere revelar información que permita evaluar la naturaleza y riesgos asociados con los instrumentos financieros.</p>
+                <div class="tags">
+                    <span class="tag">Riesgos</span>
+                    <span class="tag">Revelación</span>
+                </div>
+                <a href="niif-07-instrumentos-financieros-revelar/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-08-segmentos-operacion/resumen.md'">
+                <h3><span class="card-number">8</span> Segmentos de Operación</h3>
+                <p>Requiere revelar información sobre segmentos operativos, productos y servicios, áreas geográficas y clientes principales.</p>
+                <div class="tags">
+                    <span class="tag">Segmentos</span>
+                    <span class="tag">Revelación</span>
+                </div>
+                <a href="niif-08-segmentos-operacion/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-09-instrumentos-financieros/resumen.md'">
+                <h3><span class="card-number">9</span> Instrumentos Financieros</h3>
+                <p>Establece principios para la información financiera sobre activos financieros y algunos pasivos financieros.</p>
+                <div class="tags">
+                    <span class="tag">Clasificación</span>
+                    <span class="tag">Deterioro</span>
+                </div>
+                <a href="niif-09-instrumentos-financieros/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-10-estados-financieros-consolidados/resumen.md'">
+                <h3><span class="card-number">10</span> Estados Financieros Consolidados</h3>
+                <p>Establece principios para la presentación y preparación de estados financieros consolidados.</p>
+                <div class="tags">
+                    <span class="tag">Consolidación</span>
+                    <span class="tag">Control</span>
+                </div>
+                <a href="niif-10-estados-financieros-consolidados/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-11-acuerdos-conjuntos/resumen.md'">
+                <h3><span class="card-number">11</span> Acuerdos Conjuntos</h3>
+                <p>Establece principios para la contabilidad de participaciones en acuerdos conjuntos.</p>
+                <div class="tags">
+                    <span class="tag">Joint Ventures</span>
+                    <span class="tag">Control Conjunto</span>
+                </div>
+                <a href="niif-11-acuerdos-conjuntos/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-12-participaciones-otras-entidades/resumen.md'">
+                <h3><span class="card-number">12</span> Participaciones en Otras Entidades</h3>
+                <p>Requiere revelar información sobre participaciones en subsidiarias, negocios conjuntos, asociadas y entidades estructuradas.</p>
+                <div class="tags">
+                    <span class="tag">Revelación</span>
+                    <span class="tag">Participaciones</span>
+                </div>
+                <a href="niif-12-participaciones-otras-entidades/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-13-medicion-valor-razonable/resumen.md'">
+                <h3><span class="card-number">13</span> Medición del Valor Razonable</h3>
+                <p>Define el valor razonable, establece un marco para medirlo y requiere revelación de información sobre las mediciones.</p>
+                <div class="tags">
+                    <span class="tag">Valor Razonable</span>
+                    <span class="tag">Medición</span>
+                </div>
+                <a href="niif-13-medicion-valor-razonable/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-14-cuentas-diferimientos-reguladas/resumen.md'">
+                <h3><span class="card-number">14</span> Cuentas de Diferimientos de Actividades Reguladas</h3>
+                <p>Permite que las entidades con actividades reguladas reconozcan en sus estados financieros los efectos de la regulación de tarifas.</p>
+                <div class="tags">
+                    <span class="tag">Regulación</span>
+                    <span class="tag">Tarifas</span>
+                </div>
+                <a href="niif-14-cuentas-diferimientos-reguladas/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-15-ingresos-contratos-clientes/resumen.md'">
+                <h3><span class="card-number">15</span> Ingresos de Actividades Ordinarias</h3>
+                <p>Establece principios para reconocer ingresos que surgen de contratos con clientes mediante un modelo de 5 pasos.</p>
+                <div class="tags">
+                    <span class="tag">Ingresos</span>
+                    <span class="tag">Contratos</span>
+                </div>
+                <a href="niif-15-ingresos-contratos-clientes/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-16-arrendamientos/resumen.md'">
+                <h3><span class="card-number">16</span> Arrendamientos</h3>
+                <p>Establece principios para el reconocimiento, medición, presentación e información a revelar de los arrendamientos.</p>
+                <div class="tags">
+                    <span class="tag">Arrendamientos</span>
+                    <span class="tag">Activos</span>
+                </div>
+                <a href="niif-16-arrendamientos/resumen.md" class="link">Ver resumen</a>
+            </div>
+
+            <div class="card" onclick="window.location.href='niif-17-contratos-seguro/resumen.md'">
+                <h3><span class="card-number">17</span> Contratos de Seguro</h3>
+                <p>Establece principios para el reconocimiento, medición, presentación e información a revelar de los contratos de seguro.</p>
+                <div class="tags">
+                    <span class="tag">Seguros</span>
+                    <span class="tag">Riesgo</span>
+                </div>
+                <a href="niif-17-contratos-seguro/resumen.md" class="link">Ver resumen</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>Repositorio de Contabilidad - NIIF en Español</p>
+            <p>Versión 2024 - Documentación Completa</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animación de entrada de las tarjetas
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.5s ease';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 100);
+            });
+        });
+
+        // Efecto de hover mejorado
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
